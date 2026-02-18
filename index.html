@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Aviation Journal</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --navy: #0a1628;
+      --blue: #1a3a6e;
+      --accent: #2e7dcc;
+      --light-accent: #5ba4e8;
+      --white: #ffffff;
+      --light-grey: #f4f7fb;
+      --mid-grey: #d1dbe8;
+      --text-dark: #1a2535;
+      --text-muted: #5a6e85;
+    }
+
+    body {
+      font-family: 'Segoe UI', Arial, sans-serif;
+      background: var(--light-grey);
+      color: var(--text-dark);
+    }
+
+    /* ── NAV ── */
+    nav {
+      background: var(--navy);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 40px;
+      height: 64px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.4);
+    }
+    .nav-logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+    }
+    .nav-logo .plane-icon {
+      font-size: 26px;
+    }
+    .nav-logo span {
+      color: var(--white);
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+    }
+    .nav-links {
+      display: flex;
+      gap: 32px;
+      list-style: none;
+    }
+    .nav-links a {
+      color: var(--mid-grey);
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 500;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--light-accent); }
+
+    /* ── HERO ── */
+    .hero {
+      background: linear-gradient(135deg, var(--navy) 0%, var(--blue) 60%, #163b72 100%);
+      min-height: 520px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 60px 24px;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80'%3E%3Ccircle cx='40' cy='40' r='1' fill='rgba(255,255,255,0.06)'/%3E%3C/svg%3E") repeat;
+    }
+    .hero-content { position: relative; z-index: 1; max-width: 740px; }
+    .hero-badge {
+      display: inline-block;
+      background: rgba(46,125,204,0.3);
+      border: 1px solid var(--accent);
+      color: var(--light-accent);
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      padding: 6px 18px;
+      border-radius: 20px;
+      margin-bottom: 22px;
+    }
+    .hero h1 {
+      color: var(--white);
+      font-size: clamp(2rem, 5vw, 3.2rem);
+      font-weight: 800;
+      line-height: 1.2;
+      margin-bottom: 18px;
+    }
+    .hero h1 span { color: var(--light-accent); }
+    .hero p {
+      color: var(--mid-grey);
+      font-size: 17px;
+      line-height: 1.7;
+      margin-bottom: 36px;
+      max-width: 580px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+    .hero-buttons { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
+    .btn-primary {
+      background: var(--accent);
+      color: var(--white);
+      padding: 14px 30px;
+      border-radius: 6px;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 15px;
+      transition: background 0.2s, transform 0.2s;
+    }
+    .btn-primary:hover { background: #2270b8; transform: translateY(-2px); }
+    .btn-outline {
+      border: 2px solid var(--light-accent);
+      color: var(--light-accent);
+      padding: 12px 28px;
+      border-radius: 6px;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 15px;
+      transition: all 0.2s;
+    }
+    .btn-outline:hover { background: rgba(91,164,232,0.15); transform: translateY(-2px); }
+
+    /* ── STATS BAR ── */
+    .stats-bar {
+      background: var(--white);
+      border-bottom: 1px solid var(--mid-grey);
+      display: flex;
+      justify-content: center;
+      gap: 0;
+      flex-wrap: wrap;
+    }
+    .stat-item {
+      padding: 22px 48px;
+      text-align: center;
+      border-right: 1px solid var(--mid-grey);
+    }
+    .stat-item:last-child { border-right: none; }
+    .stat-item .num {
+      font-size: 26px;
+      font-weight: 800;
+      color: var(--accent);
+    }
+    .stat-item .label {
+      font-size: 12px;
+      color: var(--text-muted);
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      margin-top: 3px;
+    }
+
+    /* ── SECTIONS ── */
+    section { padding: 72px 40px; max-width: 1200px; margin: 0 auto; }
+
+    .section-label {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 10px;
+    }
+    .section-title {
+      font-size: clamp(1.6rem, 3vw, 2.4rem);
+      font-weight: 800;
+      color: var(--text-dark);
+      margin-bottom: 14px;
+    }
+    .section-sub {
+      color: var(--text-muted);
+      font-size: 16px;
+      max-width: 560px;
+      line-height: 1.7;
+      margin-bottom: 48px;
+    }
+
+    /* ── FEATURES ── */
+    #features { background: var(--light-grey); }
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 28px;
+    }
+    .feature-card {
+      background: var(--white);
+      border-radius: 12px;
+      padding: 32px 28px;
+      border: 1px solid var(--mid-grey);
+      transition: box-shadow 0.2s, transform 0.2s;
+    }
+    .feature-card:hover {
+      box-shadow: 0 8px 32px rgba(26,58,110,0.12);
+      transform: translateY(-4px);
+    }
+    .feature-icon {
+      font-size: 36px;
+      margin-bottom: 18px;
+    }
+    .feature-card h3 {
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--text-dark);
+      margin-bottom: 10px;
+    }
+    .feature-card p {
+      font-size: 14px;
+      color: var(--text-muted);
+      line-height: 1.7;
+    }
+
+    /* ── TOPICS ── */
+    #topics { background: var(--white); }
+    .topics-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      gap: 16px;
+    }
+    .topic-pill {
+      background: var(--light-grey);
+      border: 1px solid var(--mid-grey);
+      border-radius: 8px;
+      padding: 18px 20px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text-dark);
+      transition: all 0.2s;
+      cursor: default;
+    }
+    .topic-pill:hover {
+      background: var(--accent);
+      color: var(--white);
+      border-color: var(--accent);
+    }
+    .topic-pill span { font-size: 20px; }
+
+    /* ── ABOUT ── */
+    #about {
+      background: linear-gradient(135deg, var(--navy) 0%, var(--blue) 100%);
+      max-width: 100%;
+      padding: 72px 40px;
+    }
+    #about .inner { max-width: 1200px; margin: 0 auto; display: flex; gap: 60px; align-items: center; flex-wrap: wrap; }
+    #about .about-text { flex: 1; min-width: 280px; }
+    #about .section-label { color: var(--light-accent); }
+    #about .section-title { color: var(--white); }
+    #about .section-sub { color: var(--mid-grey); margin-bottom: 28px; }
+    #about .contact-box {
+      flex: 0 0 320px;
+      background: rgba(255,255,255,0.07);
+      border: 1px solid rgba(255,255,255,0.15);
+      border-radius: 14px;
+      padding: 32px;
+    }
+    #about .contact-box h3 { color: var(--white); font-size: 18px; margin-bottom: 20px; }
+    .contact-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+    .contact-row .icon { font-size: 18px; }
+    .contact-row a, .contact-row span {
+      color: var(--light-accent);
+      font-size: 14px;
+      text-decoration: none;
+    }
+    .contact-row a:hover { text-decoration: underline; }
+    .social-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: #1877f2;
+      color: white;
+      padding: 12px 22px;
+      border-radius: 6px;
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 600;
+      margin-top: 12px;
+      transition: background 0.2s;
+    }
+    .social-btn:hover { background: #145dbf; }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--navy);
+      color: var(--mid-grey);
+      text-align: center;
+      padding: 28px 40px;
+      font-size: 13px;
+      border-top: 1px solid rgba(255,255,255,0.07);
+    }
+    footer a { color: var(--light-accent); text-decoration: none; }
+    footer a:hover { text-decoration: underline; }
+  </style>
+</head>
+<body>
+
+<!-- ── NAV ── -->
+<nav>
+  <a class="nav-logo" href="#">
+    <span class="plane-icon">✈</span>
+    <span>Aviation Journal</span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#features">What We Cover</a></li>
+    <li><a href="#topics">Topics</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="https://www.facebook.com/aviajournal" target="_blank">Facebook</a></li>
+  </ul>
+</nav>
+
+<!-- ── HERO ── -->
+<div class="hero">
+  <div class="hero-content">
+    <div class="hero-badge">✈ Dedicated to the Art &amp; Science of Aviation</div>
+    <h1>Your World of<br/><span>Aviation Insights</span></h1>
+    <p>From cutting-edge aircraft technology to airline operations and industry news — Aviation Journal brings you trusted, in-depth content for aviation enthusiasts and professionals.</p>
+    <div class="hero-buttons">
+      <a href="https://www.facebook.com/aviajournal" target="_blank" class="btn-primary">Follow on Facebook</a>
+      <a href="#topics" class="btn-outline">Explore Topics</a>
+    </div>
+  </div>
+</div>
+
+<!-- ── STATS BAR ── -->
+<div class="stats-bar">
+  <div class="stat-item">
+    <div class="num">44K+</div>
+    <div class="label">Followers</div>
+  </div>
+  <div class="stat-item">
+    <div class="num">23K+</div>
+    <div class="label">Engaged Readers</div>
+  </div>
+  <div class="stat-item">
+    <div class="num">100%</div>
+    <div class="label">Aviation Focus</div>
+  </div>
+  <div class="stat-item">
+    <div class="num">24/7</div>
+    <div class="label">Latest News</div>
+  </div>
+</div>
+
+<!-- ── FEATURES ── -->
+<section id="features">
+  <div class="section-label">What We Cover</div>
+  <div class="section-title">Everything Aviation</div>
+  <p class="section-sub">Aviation Journal covers the full spectrum of the aviation world — from the cockpit to the boardroom.</p>
+  <div class="features-grid">
+    <div class="feature-card">
+      <div class="feature-icon">🛫</div>
+      <h3>Aircraft Technology</h3>
+      <p>Deep dives into the engineering and innovation behind modern commercial and military aircraft, from airframes to avionics.</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">🌐</div>
+      <h3>Airline Operations</h3>
+      <p>Analysis of how airlines manage routes, fleets, and operations — including scheduling, alliances, and turnaround strategies.</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">📊</div>
+      <h3>Industry News</h3>
+      <p>Up-to-date coverage of the latest developments in commercial aviation, including new orders, route launches, and market trends.</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">🔧</div>
+      <h3>Engines &amp; Propulsion</h3>
+      <p>Technical coverage of jet engines, turboprops, and emerging propulsion technologies shaping the future of flight.</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">💼</div>
+      <h3>Aviation Finance</h3>
+      <p>Reports on airline economics, leasing models, fuel hedging strategies, and the financial forces driving the industry.</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">🗺️</div>
+      <h3>Routes &amp; Networks</h3>
+      <p>Tracking new route openings, seasonal schedules, and the strategic geography of global airline networks.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ── TOPICS ── -->
+<section id="topics">
+  <div class="section-label">Browse Topics</div>
+  <div class="section-title">What Interests You?</div>
+  <p class="section-sub">Hover to explore the wide range of subjects covered by Aviation Journal.</p>
+  <div class="topics-grid">
+    <div class="topic-pill"><span>✈</span> Commercial Aviation</div>
+    <div class="topic-pill"><span>🛩</span> Aircraft Reviews</div>
+    <div class="topic-pill"><span>⚙️</span> Jet Engines</div>
+    <div class="topic-pill"><span>🗺️</span> New Routes</div>
+    <div class="topic-pill"><span>📰</span> Breaking News</div>
+    <div class="topic-pill"><span>💰</span> Airline Finance</div>
+    <div class="topic-pill"><span>🌍</span> Global Airlines</div>
+    <div class="topic-pill"><span>🛃</span> Regulations &amp; Safety</div>
+    <div class="topic-pill"><span>🚀</span> Future of Flight</div>
+    <div class="topic-pill"><span>📷</span> Aviation Photography</div>
+    <div class="topic-pill"><span>🏭</span> Manufacturers</div>
+    <div class="topic-pill"><span>📡</span> Avionics</div>
+  </div>
+</section>
+
+<!-- ── ABOUT ── -->
+<div id="about">
+  <div class="inner">
+    <div class="about-text">
+      <div class="section-label">About Us</div>
+      <div class="section-title">Dedicated to the Art &amp; Science of Aviation</div>
+      <p class="section-sub">Aviation Journal is a passionate community of aviation enthusiasts and professionals. We bring together insightful content, breaking news, and expert analysis to keep you informed about everything happening in the skies and beyond.</p>
+      <p class="section-sub" style="margin-bottom:0;">Whether you're a pilot, an aviation professional, or simply in love with flying, Aviation Journal is your trusted destination for everything aviation.</p>
+    </div>
+    <div class="contact-box">
+      <h3>📬 Get in Touch</h3>
+      <div class="contact-row">
+        <span class="icon">✉️</span>
+        <a href="mailto:airlinejournal@gmail.com">airlinejournal@gmail.com</a>
+      </div>
+      <div class="contact-row">
+        <span class="icon">🌐</span>
+        <span>Media &amp; Enquiries Welcome</span>
+      </div>
+      <div class="contact-row">
+        <span class="icon">📍</span>
+        <span>Global Coverage, Always On</span>
+      </div>
+      <a href="https://www.facebook.com/aviajournal" target="_blank" class="social-btn">
+        <span>👍</span> Follow on Facebook
+      </a>
+    </div>
+  </div>
+</div>
+
+<!-- ── FOOTER ── -->
+<footer>
+  <p>© 2026 Aviation Journal · Dedicated to the Art and Science of Aviation · <a href="https://www.facebook.com/aviajournal" target="_blank">facebook.com/aviajournal</a></p>
+</footer>
+
+</body>
+</html>
